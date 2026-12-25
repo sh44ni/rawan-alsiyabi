@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import TitleBar from '@/components/ide/TitleBar';
 import TabBar   from '@/components/ide/TabBar';
 import Sidebar  from '@/components/ide/Sidebar';
@@ -19,18 +19,7 @@ type SectionId = typeof SECTIONS[number];
 export default function Page() {
   const [activeSection, setActiveSection] = useState<SectionId>('hero');
   const [scrollLine, setScrollLine] = useState(1);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  const sectionRefs = {
-    hero:      useRef<HTMLElement>(null),
-    about:     useRef<HTMLElement>(null),
-    stack:     useRef<HTMLElement>(null),
-    portfolio: useRef<HTMLElement>(null),
-    offline:   useRef<HTMLElement>(null),
-    world:     useRef<HTMLElement>(null),
-    resume:    useRef<HTMLElement>(null),
-    contact:   useRef<HTMLElement>(null),
-  } as Record<SectionId, React.RefObject<HTMLElement>>;
+  const contentRef = useRef<HTMLElement>(null);
 
   // Track active section on scroll
   useEffect(() => {
@@ -44,52 +33,53 @@ export default function Page() {
 
       let current: SectionId = 'hero';
       for (const id of SECTIONS) {
-        const sec = sectionRefs[id].current;
+        const sec = document.getElementById(id);
         if (sec && sec.offsetTop - 60 <= scrollTop) current = id;
       }
-      setActiveSection(current);
+      // The last section can be shorter than the viewport.
+      setActiveSection(totalH > 0 && scrollTop >= totalH - 1 ? 'contact' : current);
     };
 
     el.addEventListener('scroll', onScroll, { passive: true });
     return () => el.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollTo = useCallback((id: SectionId) => {
-    const sec = sectionRefs[id].current;
+  const scrollTo = (id: string) => {
+    const sec = document.getElementById(id);
     if (sec) {
       contentRef.current?.scrollTo({ top: sec.offsetTop, behavior: 'smooth' });
     }
-  }, []);
+  };
 
   return (
     <div className="ide-shell">
       <TitleBar />
-      <TabBar activeSection={activeSection} onTabClick={id => scrollTo(id as SectionId)} />
-      <Sidebar activeSection={activeSection} onFileClick={id => scrollTo(id as SectionId)} />
+      <TabBar activeSection={activeSection} onTabClick={scrollTo} />
+      <Sidebar activeSection={activeSection} onFileClick={scrollTo} />
 
       {/* Main scrollable content */}
       <main className="ide-content" ref={contentRef} id="main-content">
-        <Hero      sectionRef={sectionRefs.hero}      />
+        <Hero />
         <div style={{ height: 1, background: 'var(--border)', margin: '0 48px' }} />
-        <About     sectionRef={sectionRefs.about}     />
+        <About />
         <div style={{ height: 1, background: 'var(--border)', margin: '0 48px' }} />
-        <Stack     sectionRef={sectionRefs.stack}     />
+        <Stack />
         <div style={{ height: 1, background: 'var(--border)', margin: '0 48px' }} />
-        <Portfolio sectionRef={sectionRefs.portfolio} />
+        <Portfolio />
         <div style={{ height: 1, background: 'var(--border)', margin: '0 48px' }} />
-        <Offline   sectionRef={sectionRefs.offline}   />
+        <Offline />
         <div style={{ height: 1, background: 'var(--border)', margin: '0 48px' }} />
-        <World     sectionRef={sectionRefs.world}     />
+        <World />
         <div style={{ height: 1, background: 'var(--border)', margin: '0 48px' }} />
-        <Resume    sectionRef={sectionRefs.resume}    />
+        <Resume />
         <div style={{ height: 1, background: 'var(--border)', margin: '0 48px' }} />
-        <Contact   sectionRef={sectionRefs.contact}   />
+        <Contact />
         <div style={{ height: 48 }} />
       </main>
 
       {/* Mobile bottom nav */}
       <nav className="mobile-nav" aria-label="Mobile navigation">
-        {(['hero','about','stack','portfolio','offline','world','resume','contact'] as SectionId[]).map(id => (
+        {SECTIONS.map(id => (
           <button
             key={id}
             className={`mobile-nav-item ${activeSection === id ? 'active' : ''}`}

@@ -6,9 +6,9 @@ import dynamic from 'next/dynamic';
 // Load cobe globe client-side only (needs browser canvas/WebGL)
 const GlobeCanvas = dynamic(() => import('./GlobeCanvas'), { ssr: false });
 
-export default function World({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+export default function World() {
   return (
-    <section id="world" ref={sectionRef} aria-label="World globe" className="section">
+    <section id="world" aria-label="World globe" className="section">
       <p className="section-file-comment">{'$ render world.ts'}</p>
       <h2 className="section-h2" style={{ marginBottom: 8 }}>
         Places I&apos;ve <span className="glow-accent">mapped</span>
@@ -28,6 +28,7 @@ export default function World({ sectionRef }: { sectionRef?: React.RefObject<HTM
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
+        style={{ maxWidth: 560, margin: '0 auto', aspectRatio: '1' }}
       >
         <GlobeCanvas visited={travel.visited} />
       </motion.div>

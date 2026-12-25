@@ -120,7 +120,7 @@ export const stack = {
 export const stackIcons: Record<string, { label: string; color: string; siSlug?: string; lucideIcon?: string }> = {
   javascript: { label: 'JavaScript',  color: '#f7df1e', siSlug: 'SiJavascript' },
   html5:      { label: 'HTML5',       color: '#e34f26', siSlug: 'SiHtml5' },
-  css3:       { label: 'CSS3',        color: '#1572b6', siSlug: 'SiCss3' },
+  css3:       { label: 'CSS3',        color: '#1572b6', siSlug: 'SiCss' },
   swift:      { label: 'Swift',       color: '#fa7343', siSlug: 'SiSwift' },
   typescript: { label: 'TypeScript',  color: '#3178c6', siSlug: 'SiTypescript' },
   php:        { label: 'PHP',         color: '#777bb4', siSlug: 'SiPhp' },
@@ -131,7 +131,7 @@ export const stackIcons: Record<string, { label: string; color: string; siSlug?:
   figma:      { label: 'Figma',       color: '#f24e1e', siSlug: 'SiFigma' },
   git:        { label: 'Git',         color: '#f05032', siSlug: 'SiGit' },
   xcode:      { label: 'Xcode',       color: '#147efb', siSlug: 'SiXcode' },
-  mendix:     { label: 'Mendix',      color: '#0595db', siSlug: 'SiMendix' },
+  mendix:     { label: 'Mendix',      color: '#0595db' },
 };
 
 export const projects = [

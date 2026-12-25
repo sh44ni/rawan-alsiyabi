@@ -34,9 +34,9 @@ const LINKS = [
   },
 ];
 
-export default function Contact({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+export default function Contact() {
   return (
-    <section id="contact" ref={sectionRef} aria-label="Contact" className="section" style={{ maxWidth: 640 }}>
+    <section id="contact" aria-label="Contact" className="section" style={{ maxWidth: 640 }}>
       <p className="section-file-comment">{'$ run contact.ts'}</p>
 
       <motion.div
@@ -46,14 +46,14 @@ export default function Contact({ sectionRef }: { sectionRef?: React.RefObject<H
         transition={{ duration: 0.5 }}
       >
         <h2 className="section-h2" style={{ marginBottom: 12 }}>
-          Let's <span className="glow-accent">connect</span>
+          Let&apos;s <span className="glow-accent">connect</span>
         </h2>
 
         {/* Response time badge */}
         <div className="contact-response-badge" style={{ marginBottom: 32 }}>
           <span className="badge-key">avg_response</span>
           <span style={{ color: 'var(--text-muted)' }}>:</span>
-          <span className="badge-val">"&lt; 24 hours"</span>
+          <span className="badge-val">&quot;&lt; 24 hours&quot;</span>
           <span style={{ color: 'var(--text-muted)' }}>·</span>
           <span style={{ color: '#3fb950' }}>● open to opportunities</span>
         </div>
@@ -77,7 +77,7 @@ export default function Contact({ sectionRef }: { sectionRef?: React.RefObject<H
               <span style={{ color: 'var(--syn-keyword)' }}>await </span>
               <span style={{ color: 'var(--syn-fn)' }}>connect</span>
               <span style={{ color: 'var(--text-muted)' }}>({'{ preferred: '}</span>
-              <span style={{ color: 'var(--syn-string)' }}>'email'</span>
+              <span style={{ color: 'var(--syn-string)' }}>&apos;email&apos;</span>
               <span style={{ color: 'var(--text-muted)' }}>{' })'}</span>
             </div>
 

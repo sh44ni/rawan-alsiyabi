@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 import { Download, ExternalLink } from 'lucide-react';
 import { profile } from '@/content.config';
 
-export default function Resume({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+export default function Resume() {
   return (
-    <section id="resume" ref={sectionRef} aria-label="Resume" className="section" style={{ textAlign: 'center', maxWidth: 600 }}>
+    <section id="resume" aria-label="Resume" className="section" style={{ textAlign: 'center', maxWidth: 600 }}>
       <p className="section-file-comment" style={{ textAlign: 'left' }}>
         {'$ cat Rawan_Said_Alsiyabi_CV.pdf'}
       </p>

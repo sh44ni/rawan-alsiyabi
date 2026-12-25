@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import { MapPin, Code2, Globe, Smartphone, Trophy, GitBranch } from 'lucide-react';
 import { about, timeline } from '@/content.config';
 import { useLanguage } from '@/components/LanguageProvider';
-import { translations } from '@/i18n/translations';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   MapPin:    <MapPin size={11} />,
@@ -39,14 +38,11 @@ function SkillBar({ label, percent, delay }: { label: string; percent: number; d
   );
 }
 
-export default function About({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
-  const { t, lang } = useLanguage();
-  const skills = translations[lang].about_skills as Record<string, string>;
-  const ref = useRef<HTMLElement>(null);
-  const combinedRef = (sectionRef ?? ref) as React.RefObject<HTMLElement>;
+export default function About() {
+  const { t } = useLanguage();
 
   return (
-    <section id="about" ref={combinedRef} aria-label="About" className="section">
+    <section id="about" aria-label="About" className="section">
       <p className="section-file-comment">{t('about_file')}</p>
 
       <div className="about-layout">

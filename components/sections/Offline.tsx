@@ -122,7 +122,7 @@ function LiveCoordMap({ lat, lng, onPick }: {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0, fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: 'var(--text-muted)' }}>
         <Navigation size={12} style={{ color: 'var(--accent)' }} />
-        <span style={{ color: 'var(--syn-comment)' }}>// click to pick coordinates</span>
+        <span style={{ color: 'var(--syn-comment)' }}>{'// click to pick coordinates'}</span>
         <span style={{ marginLeft: 'auto', color: inBounds ? '#3fb950' : 'var(--syn-property)' }}>
           ● {inBounds ? region : 'out of range'}
         </span>
@@ -132,7 +132,7 @@ function LiveCoordMap({ lat, lng, onPick }: {
       <svg
         viewBox={`0 0 ${SVG_W} ${SVG_H}`}
         preserveAspectRatio="none"
-        style={{ display: 'block', flex: 1, minHeight: 0, borderRadius: 8, background: 'linear-gradient(160deg,#040f1a 0%,#051320 60%,#030c14 100%)', cursor: 'crosshair' }}
+        style={{ display: 'block', flex: 1, minHeight: 260, borderRadius: 8, background: 'linear-gradient(160deg,#040f1a 0%,#051320 60%,#030c14 100%)', cursor: 'crosshair' }}
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setGhost(null)}
         onClick={handleClick}
@@ -288,7 +288,7 @@ function GISWidget() {
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, alignItems: 'stretch' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 20, alignItems: 'stretch' }}>
       {/* Converter form */}
       <div style={{ background: 'var(--bg-panel)', border: '1px solid var(--border)', borderRadius: 12, padding: 24, display: 'flex', flexDirection: 'column', height: '100%', boxSizing: 'border-box' }}>
         <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexShrink: 0 }}>
@@ -341,9 +341,9 @@ function GISWidget() {
 }
 
 /* ── Section ─────────────────────────────────────────────── */
-export default function Offline({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+export default function Offline() {
   return (
-    <section id="offline" ref={sectionRef} aria-label="Off-hours" className="section">
+    <section id="offline" aria-label="Off-hours" className="section">
       <p className="section-file-comment">{'// offline.notes.ts — process running outside of work hours'}</p>
       <h2 className="section-h2" style={{ marginBottom: 40 }}>
         <span className="glow-accent">Off-hours</span> mode

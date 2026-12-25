@@ -1,5 +1,4 @@
 'use client';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Mail, MapPin, ChevronRight, Download } from 'lucide-react';
 import { FaLinkedin } from 'react-icons/fa';
@@ -81,9 +80,9 @@ function FloatingKeywords() {
               animationDelay:     `-${delay}s`,
               color,
               textShadow: `0 0 8px ${glow}99, 0 0 20px ${glow}55, 0 0 40px ${glow}22`,
-              ['--dx' as any]: `${driftX}px`,
-              ['--dy' as any]: `${driftY}px`,
-            }}
+              '--dx': `${driftX}px`,
+              '--dy': `${driftY}px`,
+            } as React.CSSProperties}
           >
             {kw.text}
           </span>
@@ -98,7 +97,7 @@ const ROLES = ['Software Developer', 'GIS Programmer', 'iOS Developer', 'Full-St
 
 function TypewriterRole() {
   const [roleIdx, setRoleIdx] = useState(0);
-  const [displayed, setDisplayed] = useState('');
+  const [displayed, setDisplayed] = useState(ROLES[0]);
   const [deleting, setDeleting] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -112,12 +111,13 @@ function TypewriterRole() {
         timeoutRef.current = setTimeout(() => setDeleting(true), 2200);
       }
     } else {
-      if (displayed.length > 0) {
-        timeoutRef.current = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
-      } else {
-        setDeleting(false);
-        setRoleIdx((r) => (r + 1) % ROLES.length);
-      }
+      timeoutRef.current = setTimeout(() => {
+        setDisplayed(displayed.slice(0, -1));
+        if (displayed.length === 1) {
+          setDeleting(false);
+          setRoleIdx(r => (r + 1) % ROLES.length);
+        }
+      }, 35);
     }
     return () => { if (timeoutRef.current !== null) clearTimeout(timeoutRef.current); };
   }, [displayed, deleting, roleIdx]);
@@ -141,13 +141,12 @@ const LANGS = [
 ];
 
 /* ── Main component ────────────────────────────────────────── */
-export default function Hero({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+export default function Hero() {
   const { t } = useLanguage();
 
   return (
     <section
       id="hero"
-      ref={sectionRef}
       aria-label="Hero — index.tsx"
       className="hero-layout"
     >
@@ -156,68 +155,42 @@ export default function Hero({ sectionRef }: { sectionRef?: React.RefObject<HTML
       {/* ── LEFT COLUMN ── */}
       <div className="hero-left">
         {/* File comment */}
-        <motion.p
+        <p
           className="section-file-comment"
           style={{ marginBottom: 0 }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
         >
           {'// index.tsx — entry point'}
-        </motion.p>
+        </p>
 
         {/* Giant gradient name */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.05 }}
-        >
+        <div>
           <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 13, color: 'var(--syn-comment)', marginBottom: 6 }}>
             {"const developer = {"}
           </p>
           <h1 className="hero-name-gradient">{profile.name}</h1>
-        </motion.div>
+        </div>
 
         {/* Typewriter role */}
-        <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
+        <div>
           <TypewriterRole />
-        </motion.div>
+        </div>
 
         {/* Status chips */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}
-        >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <span className="tag-pill"><MapPin size={11} /> {profile.basedIn}</span>
           <span className="available-pill">
             <span className="available-dot" />
             <span>{t('available')}</span>
           </span>
-        </motion.div>
+        </div>
 
         {/* Bio */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.38 }}
-          style={{ color: 'var(--text-muted)', fontSize: 14, lineHeight: 1.7, maxWidth: 460 }}
-        >
+        <p style={{ color: 'var(--text-muted)', fontSize: 14, lineHeight: 1.7, maxWidth: 460 }}>
           {t('hero_bio')}
-        </motion.p>
+        </p>
 
         {/* Stat counters */}
-        <motion.div
-          className="hero-stats"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.44 }}
-        >
+        <div className="hero-stats">
           {[
             { num: '200+', label: 'Commits' },
             { num: '6',    label: 'Projects' },
@@ -229,15 +202,10 @@ export default function Hero({ sectionRef }: { sectionRef?: React.RefObject<HTML
               <span className="hero-stat-label">{label}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.52 }}
-          style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}
-        >
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <a
             href="#contact"
             className="btn-primary"
@@ -252,16 +220,11 @@ export default function Hero({ sectionRef }: { sectionRef?: React.RefObject<HTML
           >
             {t('hero_cta_stack')}
           </a>
-        </motion.div>
+        </div>
       </div>
 
       {/* ── RIGHT COLUMN — Profile Card ── */}
-      <motion.aside
-        initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="hero-right"
-      >
+      <aside className="hero-right">
         {/* Live badge */}
         <div style={{
           width: '100%',
@@ -363,7 +326,7 @@ export default function Hero({ sectionRef }: { sectionRef?: React.RefObject<HTML
             </a>
           </div>
         </div>
-      </motion.aside>
+      </aside>
     </section>
   );
 }

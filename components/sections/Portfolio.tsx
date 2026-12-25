@@ -21,15 +21,15 @@ const PROJECT_COLORS = [
   '#FF6B35', // orange
 ];
 
-export default function Portfolio({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+export default function Portfolio() {
   return (
-    <section id="portfolio" ref={sectionRef} aria-label="Portfolio" className="section">
+    <section id="portfolio" aria-label="Portfolio" className="section">
       <p className="section-file-comment">{'// portfolio.ts — shipped work'}</p>
       <h2 className="section-h2" style={{ marginBottom: 40 }}>
         Selected <span className="glow-accent">Projects</span>
       </h2>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: 24 }}>
         {projects.map((project, i) => {
           const accentColor = PROJECT_COLORS[i % PROJECT_COLORS.length];
           return (

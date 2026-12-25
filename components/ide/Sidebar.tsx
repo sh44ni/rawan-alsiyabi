@@ -1,5 +1,5 @@
 'use client';
-import { Download, CheckCircle, Coffee, Bug, Clock, GitBranch } from 'lucide-react';
+import { Download, CheckCircle, Coffee, Bug, Clock } from 'lucide-react';
 
 const FILES = [
   { id: 'hero',      label: 'index.tsx',       icon: '⚛', indent: 0 },
