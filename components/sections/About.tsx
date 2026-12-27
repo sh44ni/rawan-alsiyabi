@@ -43,12 +43,6 @@ export default function About({ sectionRef }: { sectionRef?: React.RefObject<HTM
   const { t, lang } = useLanguage();
   const skills = translations[lang].about_skills as Record<string, string>;
   const tagLabels = translations[lang].about_tags as Record<string, string>;
-  const photoTitles: Record<string, string> = {
-    '// Ministry of Transport':      `// ${t('photo_ministry')}`,
-    '// GIS Workstation':            `// ${t('photo_gis')}`,
-    '// Oct–Nov 2023 Internship':    `// ${t('photo_intern')}`,
-    '// MOTCIT Event':               `// ${t('photo_motcit')}`,
-  };
   const ref = useRef<HTMLElement>(null);
   const combinedRef = (sectionRef ?? ref) as React.RefObject<HTMLElement>;
 
@@ -156,36 +150,6 @@ export default function About({ sectionRef }: { sectionRef?: React.RefObject<HTM
                 ))}
               </ul>
             </motion.div>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* Photo gallery strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        style={{ marginTop: 48 }}
-      >
-        <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 12, color: 'var(--text-muted)', marginBottom: 16 }}>
-          {'// rawan.photos()'}
-        </p>
-        <div style={{ display: 'flex', gap: 14, overflowX: 'auto', paddingBottom: 8 }}>
-          {[
-            { src: '/images/misc__summary__060.jpg',                                  alt: 'Rawan at Ministry of Transport event',  title: '// Ministry of Transport' },
-            { src: '/images/team__ministry_housing_urban_planning__018.jpg',           alt: 'GIS workstation',                       title: '// GIS Workstation' },
-            { src: '/images/team__0ct_-16_nov_2023_ministry_transport__045.jpg',       alt: 'Ministry internship Oct 2023',           title: '// Oct–Nov 2023 Internship' },
-            { src: '/images/team__ministry_transport_communication_in__053.jpg',       alt: 'MOTCIT team event',                      title: '// MOTCIT Event' },
-          ].map(({ src, alt, title }) => (
-            <div key={src} className="photo-card">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt={alt} />
-              <div className="photo-card-overlay">
-                <span className="photo-card-overlay-text">{photoTitles[title] ?? title}</span>
-              </div>
-              <div className="photo-card-label">{photoTitles[title] ?? title}</div>
-            </div>
           ))}
         </div>
       </motion.div>
