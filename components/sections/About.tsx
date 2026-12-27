@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { MapPin, Code2, Globe, Smartphone, Trophy, GitBranch } from 'lucide-react';
 import { about, timeline } from '@/content.config';
 import { useLanguage } from '@/components/LanguageProvider';
+import { translations } from '@/i18n/translations';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   MapPin:    <MapPin size={11} />,
@@ -38,11 +39,21 @@ function SkillBar({ label, percent, delay }: { label: string; percent: number; d
   );
 }
 
-export default function About() {
-  const { t } = useLanguage();
+export default function About({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+  const { t, lang } = useLanguage();
+  const skills = translations[lang].about_skills as Record<string, string>;
+  const tagLabels = translations[lang].about_tags as Record<string, string>;
+  const photoTitles: Record<string, string> = {
+    '// Ministry of Transport':      `// ${t('photo_ministry')}`,
+    '// GIS Workstation':            `// ${t('photo_gis')}`,
+    '// Oct–Nov 2023 Internship':    `// ${t('photo_intern')}`,
+    '// MOTCIT Event':               `// ${t('photo_motcit')}`,
+  };
+  const ref = useRef<HTMLElement>(null);
+  const combinedRef = (sectionRef ?? ref) as React.RefObject<HTMLElement>;
 
   return (
-    <section id="about" aria-label="About" className="section">
+    <section id="about" ref={combinedRef} aria-label="About" className="section">
       <p className="section-file-comment">{t('about_file')}</p>
 
       <div className="about-layout">
@@ -54,8 +65,8 @@ export default function About() {
           transition={{ duration: 0.5 }}
         >
           <h2 className="section-h2" style={{ marginBottom: 24 }}>
-            <span className="glow-accent">Building</span> software that<br />
-            maps the real world.
+            <span className="glow-accent">{t('about_heading_1')}</span><br />
+            {t('about_heading_2')}
           </h2>
 
           {/* README.md card */}
@@ -68,7 +79,7 @@ export default function About() {
               <span className="readme-card-action">Copy</span>
             </div>
             <div className="readme-card-body">
-              {about.paragraphs.map((p, i) => (
+              {[t('about_bio_1'), t('about_bio_2')].map((p, i) => (
                 <p key={i} style={{ color: 'var(--text-muted)', fontSize: 14, lineHeight: 1.75, marginBottom: 12 }}>
                   {p}
                 </p>
@@ -79,7 +90,7 @@ export default function About() {
                 {about.tags.map(tag => (
                   <span key={tag.label} className="tag-pill">
                     {ICON_MAP[tag.icon]}
-                    {tag.label}
+                    {tagLabels[tag.label] ?? tag.label}
                   </span>
                 ))}
               </div>
@@ -98,7 +109,7 @@ export default function About() {
             {'// proficiency.map()'}
           </p>
           {about.skills.map((skill, i) => (
-            <SkillBar key={skill.label} label={skill.label} percent={skill.percent} delay={i * 0.08} />
+            <SkillBar key={skill.label} label={skills[skill.label] ?? skill.label} percent={skill.percent} delay={i * 0.08} />
           ))}
         </motion.div>
       </div>
@@ -171,9 +182,9 @@ export default function About() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={alt} />
               <div className="photo-card-overlay">
-                <span className="photo-card-overlay-text">{title}</span>
+                <span className="photo-card-overlay-text">{photoTitles[title] ?? title}</span>
               </div>
-              <div className="photo-card-label">{title}</div>
+              <div className="photo-card-label">{photoTitles[title] ?? title}</div>
             </div>
           ))}
         </div>

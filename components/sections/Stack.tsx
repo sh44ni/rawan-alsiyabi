@@ -2,29 +2,19 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { stack, stackIcons } from '@/content.config';
-import type { IconType } from 'react-icons';
-import {
-  SiCss, SiEsri, SiFigma, SiGit, SiHtml5, SiJavascript, SiMysql,
-  SiPhp, SiPostgresql, SiPython, SiSwift, SiTypescript, SiXcode,
-} from 'react-icons/si';
-
-// Explicit imports let the bundler discard thousands of unused icons.
-const icons: Record<string, IconType> = {
-  SiCss, SiEsri, SiFigma, SiGit, SiHtml5, SiJavascript, SiMysql,
-  SiPhp, SiPostgresql, SiPython, SiSwift, SiTypescript, SiXcode,
-};
+import * as Si from 'react-icons/si';
 
 function StackIcon({ slug }: { slug: string }) {
   const meta = stackIcons[slug];
   if (!meta) return null;
-  const IconComp = meta.siSlug ? icons[meta.siSlug] : null;
+  const IconComp = meta.siSlug ? (Si as any)[meta.siSlug] : null;
 
   return (
     <motion.div
       className="stack-icon-card"
       whileHover={{ scale: 1.06 }}
       title={meta.label}
-      style={{ '--icon-color': meta.color } as React.CSSProperties}
+      style={{ '--icon-color': meta.color } as any}
     >
       {IconComp ? (
         <IconComp size={28} style={{ color: meta.color }} aria-hidden="true" />
@@ -50,6 +40,7 @@ const TERMINAL_LINES = [
 
 function FakeTerminal() {
   const [visible, setVisible] = useState(0);
+  const [cycle, setCycle] = useState(0); // bump to restart
 
   useEffect(() => {
     if (visible < TERMINAL_LINES.length) {
@@ -57,25 +48,25 @@ function FakeTerminal() {
       return () => clearTimeout(t);
     } else {
       // pause 3s then restart
-      const t = setTimeout(() => setVisible(0), 3000);
+      const t = setTimeout(() => {
+        setVisible(0);
+        setCycle(c => c + 1);
+      }, 3000);
       return () => clearTimeout(t);
     }
-  }, [visible]);
+  }, [visible, cycle]);
 
   return (
     <div className="terminal-block">
-      {/* Keep each line in the layout so the animation never moves the next section. */}
-      {TERMINAL_LINES.map((line, i) => (
-        <div key={line.text}>
-          {i === visible && <span style={{ position: 'absolute', color: 'var(--accent)' }}>▌</span>}
-          <span style={{ visibility: i < visible ? 'visible' : 'hidden' }}>
-            {line.type === 'prompt' && <><span className="term-prompt">❯ </span><span className="term-cmd">{line.text.slice(2)}</span></>}
-            {line.type === 'ok'     && <span className="term-ok">{line.text}</span>}
-            {line.type === 'info'   && <span className="term-info">{line.text}</span>}
-            {line.type === 'warn'   && <span className="term-warn">{line.text}</span>}
-          </span>
+      {TERMINAL_LINES.slice(0, visible).map((line, i) => (
+        <div key={`${cycle}-${i}`}>
+          {line.type === 'prompt' && <><span className="term-prompt">❯ </span><span className="term-cmd">{line.text.slice(2)}</span></>}
+          {line.type === 'ok'     && <span className="term-ok">{line.text}</span>}
+          {line.type === 'info'   && <span className="term-info">{line.text}</span>}
+          {line.type === 'warn'   && <span className="term-warn">{line.text}</span>}
         </div>
       ))}
+      {visible < TERMINAL_LINES.length && <span style={{ color: 'var(--accent)' }}>▌</span>}
     </div>
   );
 }
@@ -85,18 +76,18 @@ const GROUPS = [
   { label: 'backend',  title: 'Backend',        exportName: 'backend'  },
   { label: 'gis',      title: 'GIS / Spatial',  exportName: 'gis'      },
   { label: 'tooling',  title: 'Tooling',         exportName: 'tooling'  },
-] as const;
+];
 
-export default function Stack() {
+export default function Stack({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
   return (
-    <section id="stack" aria-label="Tech Stack" className="section">
+    <section id="stack" ref={sectionRef} aria-label="Tech Stack" className="section">
       <p className="section-file-comment">{"import { backend, frontend, gis, tooling } from '@stack/core';"}</p>
 
       <h2 className="section-h2" style={{ marginBottom: 40 }}>
         <span className="glow-accent">stack</span>.config.ts
       </h2>
 
-      {GROUPS.map(group => (
+      {GROUPS.map((group, gi) => (
         <div key={group.label} style={{ marginBottom: 36 }}>
           {/* export const syntax header */}
           <p style={{ fontSize: 12, fontFamily: 'JetBrains Mono, monospace', marginBottom: 14, lineHeight: 1.5 }}>
@@ -107,7 +98,7 @@ export default function Stack() {
             <span style={{ color: 'var(--text-muted)' }}>]</span>
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: 12 }}>
-            {stack[group.label].map((slug, i) => (
+            {(stack as any)[group.label].map((slug: string, i: number) => (
               <motion.div
                 key={slug}
                 initial={{ opacity: 0, y: 16 }}

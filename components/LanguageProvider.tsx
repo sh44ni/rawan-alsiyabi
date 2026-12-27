@@ -1,6 +1,5 @@
 'use client';
-import { createContext, useContext, useEffect, useCallback } from 'react';
-import { usePreference } from './usePreference';
+import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { translations, Lang, TranslationKeys } from '@/i18n/translations';
 
 interface LanguageContextValue {
@@ -18,13 +17,37 @@ const LanguageContext = createContext<LanguageContextValue>({
 });
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = usePreference<Lang>('portfolio-lang', ['en', 'ar'], 'en');
+  const [lang, setLangState] = useState<Lang>('en');
 
   useEffect(() => {
+    const saved = localStorage.getItem('portfolio-lang') as Lang | null;
+    if (saved === 'en' || saved === 'ar') setLangState(saved);
+  }, []);
+
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    localStorage.setItem('portfolio-lang', l);
+    const html = document.documentElement;
+    html.setAttribute('lang', l);
+    html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    // Swap body font for Arabic
+    if (l === 'ar') {
+      html.classList.add('lang-ar');
+    } else {
+      html.classList.remove('lang-ar');
+    }
+  }, []);
+
+  useEffect(() => {
+    // Apply persisted on mount
     const html = document.documentElement;
     html.setAttribute('lang', lang);
     html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    html.classList.toggle('lang-ar', lang === 'ar');
+    if (lang === 'ar') {
+      html.classList.add('lang-ar');
+    } else {
+      html.classList.remove('lang-ar');
+    }
   }, [lang]);
 
   const t = useCallback(

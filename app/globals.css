@@ -102,7 +102,7 @@ code, pre, .font-mono {
 /* ── IDE Shell Layout ─────────────────────────────────────── */
 .ide-shell {
   display: grid;
-  grid-template-rows: 40px 36px minmax(0, 1fr) 24px;
+  grid-template-rows: 40px 36px 1fr 24px;
   grid-template-columns: 220px minmax(0, 1fr);
   grid-template-areas:
     "title-bar title-bar"
@@ -116,7 +116,7 @@ code, pre, .font-mono {
 @media (max-width: 768px) {
   .ide-shell {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 40px 36px minmax(0, 1fr) 48px 24px;
+    grid-template-rows: 40px 36px 1fr 48px 24px;
     grid-template-areas:
       "title-bar"
       "tab-bar"
@@ -124,6 +124,7 @@ code, pre, .font-mono {
       "mobile-nav"
       "status";
   }
+  .ide-sidebar { display: none !important; }
 }
 
 /* ── IDE Title Bar ────────────────────────────────────────── */
@@ -259,8 +260,6 @@ code, pre, .font-mono {
 /* ── IDE Content Area ─────────────────────────────────────── */
 .ide-content {
   grid-area: content;
-  /* Section offsets must be relative to this scroll container. */
-  position: relative;
   overflow-y: auto;
   background: var(--bg-base);
   scroll-behavior: smooth;
@@ -282,6 +281,14 @@ code, pre, .font-mono {
 .status-item { display: flex; align-items: center; gap: 4px; opacity: 0.85; }
 .status-sep  { opacity: 0.35; }
 .status-right { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+
+@media (max-width: 640px) {
+  .ide-status-bar { gap: 10px; overflow: hidden; }
+  .status-hide-sm { display: none; }
+}
+@media (max-width: 420px) {
+  .status-right span:not(.status-item) { display: none; }
+}
 
 /* ── Section Base ─────────────────────────────────────────── */
 .section {
@@ -696,17 +703,23 @@ code, pre, .font-mono {
   background: var(--bg-secondary);
   border-top: 1px solid var(--border);
   align-items: center;
+  justify-content: flex-start;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
+.mobile-nav::-webkit-scrollbar { display: none; }
 @media (max-width: 768px) { .mobile-nav { display: flex; } }
 .mobile-nav-item {
   display: flex;
-  flex: 1 0 auto;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 2px;
-  padding: 4px 2px;
+  padding: 8px 10px;
+  min-width: 64px;
+  flex-shrink: 0;
   font-size: 10px;
   font-family: 'JetBrains Mono', monospace;
   color: var(--text-muted);
@@ -732,6 +745,11 @@ html.lang-ar h3 {
 html.lang-ar .code-block,
 html.lang-ar .section-file-comment,
 html.lang-ar .project-namespace,
+html.lang-ar .hero-role-line,
+html.lang-ar .timeline-hash,
+html.lang-ar .terminal-block,
+html.lang-ar .contact-response-badge,
+html.lang-ar .contact-terminal-chrome-title,
 html.lang-ar .syn-keyword,
 html.lang-ar .syn-plain,
 html.lang-ar .syn-string,
@@ -865,7 +883,7 @@ html {
   min-height: 100%;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 0;
 }
 .hero-left {
@@ -893,14 +911,14 @@ html {
 
 .about-layout {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 48px;
   align-items: start;
 }
 
 @media (max-width: 900px) {
   .hero-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
   .hero-left {
@@ -914,36 +932,18 @@ html {
     padding: 24px 20px;
   }
   .about-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 }
 
 @media (max-width: 768px) {
-  .ide-sidebar { display: none; }
   .ide-title-bar {
     justify-content: space-between;
   }
   .title-path {
     display: none;
   }
-  .ide-status-bar {
-    gap: 8px;
-    white-space: nowrap;
-  }
-  .status-sep,
-  .ide-status-bar > span.status-item { display: none; }
-  .section { overflow-wrap: anywhere; }
-  .readme-card-bar { flex-wrap: wrap; }
-  .contact-terminal-body a > div { min-width: 0; }
-  .mobile-nav-item { font-size: clamp(9px, 2.4vw, 10px); }
-  .hero-right { overflow: visible; }
-}
-
-@media (max-width: 360px) {
-  .ide-title-bar .traffic-lights { display: none; }
-  .ide-title-bar { justify-content: flex-end; }
-  .status-right { gap: 6px; }
 }
 
 /* ══════════════════════════════════════════════════
@@ -967,12 +967,16 @@ html {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradient-shift 6s ease-in-out infinite;
+  animation: gradient-shift 6s ease-in-out 4;
 }
 
 @keyframes gradient-shift {
   0%, 100% { background-position: 0% 50%; }
   50%       { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-gradient { animation: none; background-position: 0% 50%; }
 }
 
 /* ── Typewriter Role ─────────────────────────────── */
@@ -1072,7 +1076,7 @@ html {
   );
   background-size: 100% 40%;
   background-repeat: no-repeat;
-  animation: scanline 3s ease-in-out infinite;
+  animation: scanline 3s ease-in-out 5;
   pointer-events: none;
 }
 @keyframes scanline {
@@ -1080,6 +1084,9 @@ html {
   20%  { opacity: 1; }
   80%  { opacity: 1; }
   100% { background-position: 0 140%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-ring::after { animation: none; opacity: 0; }
 }
 
 /* Available dot on avatar */
@@ -1139,14 +1146,6 @@ html {
 }
 
 /* ── Vignette backdrop behind hero content ───────── */
-/* Let the server-rendered introduction appear while JavaScript downloads. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-left > *, .hero-right { animation: hero-enter 0.5s ease-out; }
-}
-@keyframes hero-enter {
-  from { opacity: 0; transform: translateY(12px); }
-}
-
 .hero-left::before {
   content: '';
   position: absolute;
@@ -1361,6 +1360,16 @@ html {
   opacity: 1;
 }
 
+/* ── GIS widget responsive stacking ───────────────── */
+@media (max-width: 700px) {
+  .gis-widget-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .gis-map-wrap {
+    height: 380px !important;
+  }
+}
+
 /* ── Contact terminal chrome ──────────────────────── */
 .contact-terminal {
   background: #020408;
@@ -1391,7 +1400,6 @@ html {
 }
 .contact-response-badge {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   font-family: 'JetBrains Mono', monospace;

@@ -1,8 +1,9 @@
 'use client';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Mail, MapPin, ChevronRight, Download } from 'lucide-react';
 import { FaLinkedin } from 'react-icons/fa';
-import { profile } from '@/content.config';
+import { profile, projects } from '@/content.config';
 import { useLanguage } from '@/components/LanguageProvider';
 import { useEffect, useRef, useState } from 'react';
 
@@ -79,10 +80,10 @@ function FloatingKeywords() {
               animationDuration:  `${duration}s`,
               animationDelay:     `-${delay}s`,
               color,
-              textShadow: `0 0 8px ${glow}99, 0 0 20px ${glow}55, 0 0 40px ${glow}22`,
-              '--dx': `${driftX}px`,
-              '--dy': `${driftY}px`,
-            } as React.CSSProperties}
+              textShadow: `0 0 12px ${glow}66`,
+              ['--dx' as any]: `${driftX}px`,
+              ['--dy' as any]: `${driftY}px`,
+            }}
           >
             {kw.text}
           </span>
@@ -93,17 +94,20 @@ function FloatingKeywords() {
 }
 
 /* ── Typewriter role ───────────────────────────────────────── */
-const ROLES = ['Software Developer', 'GIS Programmer', 'iOS Developer', 'Full-Stack Engineer'];
+const ROLES: Record<'en' | 'ar', string[]> = {
+  en: ['Software Developer', 'QA Engineer', 'Application Security Specialist', 'Front-End Developer'],
+  ar: ['مطوّرة برمجيات', 'مهندسة ضمان جودة', 'مختصة أمان تطبيقات', 'مطوّرة واجهات أمامية'],
+};
 
-function TypewriterRole() {
+function TypewriterRole({ lang }: { lang: 'en' | 'ar' }) {
+  const roles = ROLES[lang];
   const [roleIdx, setRoleIdx] = useState(0);
-  const [displayed, setDisplayed] = useState(ROLES[0]);
+  const [displayed, setDisplayed] = useState('');
   const [deleting, setDeleting] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-
   useEffect(() => {
-    const current = ROLES[roleIdx];
+    const current = roles[roleIdx % roles.length];
     if (!deleting) {
       if (displayed.length < current.length) {
         timeoutRef.current = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
@@ -111,16 +115,15 @@ function TypewriterRole() {
         timeoutRef.current = setTimeout(() => setDeleting(true), 2200);
       }
     } else {
-      timeoutRef.current = setTimeout(() => {
-        setDisplayed(displayed.slice(0, -1));
-        if (displayed.length === 1) {
-          setDeleting(false);
-          setRoleIdx(r => (r + 1) % ROLES.length);
-        }
-      }, 35);
+      if (displayed.length > 0) {
+        timeoutRef.current = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
+      } else {
+        setDeleting(false);
+        setRoleIdx((r) => (r + 1) % roles.length);
+      }
     }
     return () => { if (timeoutRef.current !== null) clearTimeout(timeoutRef.current); };
-  }, [displayed, deleting, roleIdx]);
+  }, [displayed, deleting, roleIdx, roles]);
 
   return (
     <div className="hero-role-line">
@@ -133,20 +136,21 @@ function TypewriterRole() {
 
 /* ── Language activity bars ────────────────────────────────── */
 const LANGS = [
-  { label: 'TypeScript', pct: 85, color: '#05D9E8' },
+  { label: 'JavaScript', pct: 80, color: '#05D9E8' },
   { label: 'Python',     pct: 75, color: '#FFC000' },
+  { label: 'PHP',        pct: 70, color: '#B026FF' },
+  { label: 'SQL',        pct: 75, color: '#01FFC3' },
   { label: 'Swift',      pct: 65, color: '#FF2A6D' },
-  { label: 'SQL / GIS',  pct: 80, color: '#01FFC3' },
-  { label: 'JavaScript', pct: 78, color: '#B026FF' },
 ];
 
 /* ── Main component ────────────────────────────────────────── */
-export default function Hero() {
-  const { t } = useLanguage();
+export default function Hero({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+  const { t, lang } = useLanguage();
 
   return (
     <section
       id="hero"
+      ref={sectionRef}
       aria-label="Hero — index.tsx"
       className="hero-layout"
     >
@@ -155,57 +159,88 @@ export default function Hero() {
       {/* ── LEFT COLUMN ── */}
       <div className="hero-left">
         {/* File comment */}
-        <p
+        <motion.p
           className="section-file-comment"
           style={{ marginBottom: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
         >
           {'// index.tsx — entry point'}
-        </p>
+        </motion.p>
 
         {/* Giant gradient name */}
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.05 }}
+        >
           <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 13, color: 'var(--syn-comment)', marginBottom: 6 }}>
             {"const developer = {"}
           </p>
           <h1 className="hero-name-gradient">{profile.name}</h1>
-        </div>
+        </motion.div>
 
         {/* Typewriter role */}
-        <div>
-          <TypewriterRole />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <TypewriterRole key={lang} lang={lang} />
+        </motion.div>
 
         {/* Status chips */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}
+        >
           <span className="tag-pill"><MapPin size={11} /> {profile.basedIn}</span>
           <span className="available-pill">
             <span className="available-dot" />
             <span>{t('available')}</span>
           </span>
-        </div>
+        </motion.div>
 
         {/* Bio */}
-        <p style={{ color: 'var(--text-muted)', fontSize: 14, lineHeight: 1.7, maxWidth: 460 }}>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.38 }}
+          style={{ color: 'var(--text-muted)', fontSize: 14, lineHeight: 1.7, maxWidth: 460 }}
+        >
           {t('hero_bio')}
-        </p>
+        </motion.p>
 
         {/* Stat counters */}
-        <div className="hero-stats">
+        <motion.div
+          className="hero-stats"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.44 }}
+        >
           {[
             { num: '200+', label: 'Commits' },
-            { num: '6',    label: 'Projects' },
-            { num: '5',    label: 'Languages' },
-            { num: '2',    label: 'Internships' },
+            { num: String(projects.length),      label: 'Projects' },
+            { num: String(profile.writes.length), label: 'Languages' },
+            { num: '3',    label: 'Internships' },
           ].map(({ num, label }) => (
             <div key={label} className="hero-stat">
               <span className="hero-stat-num">{num}</span>
               <span className="hero-stat-label">{label}</span>
             </div>
           ))}
-        </div>
+        </motion.div>
 
         {/* CTAs */}
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.52 }}
+          style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}
+        >
           <a
             href="#contact"
             className="btn-primary"
@@ -220,11 +255,16 @@ export default function Hero() {
           >
             {t('hero_cta_stack')}
           </a>
-        </div>
+        </motion.div>
       </div>
 
       {/* ── RIGHT COLUMN — Profile Card ── */}
-      <aside className="hero-right">
+      <motion.aside
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+        className="hero-right"
+      >
         {/* Live badge */}
         <div style={{
           width: '100%',
@@ -243,7 +283,7 @@ export default function Hero() {
         <div className="avatar-wrap">
           <div className="avatar-ring">
             <Image
-              src="/avatar.jpg"
+              src={profile.avatarUrl}
               alt={profile.name}
               width={140}
               height={140}
@@ -326,7 +366,7 @@ export default function Hero() {
             </a>
           </div>
         </div>
-      </aside>
+      </motion.aside>
     </section>
   );
 }

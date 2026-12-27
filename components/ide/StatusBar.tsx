@@ -20,18 +20,18 @@ export default function StatusBar({ scrollLine }: StatusBarProps) {
         <GitBranch size={12} />
         <span>main</span>
       </div>
-      <span className="status-sep">·</span>
-      <div className="status-item">
+      <span className="status-sep status-hide-sm">·</span>
+      <div className="status-item status-hide-sm">
         <AlertCircle size={12} />
         <span>0 errors</span>
       </div>
-      <span className="status-sep">·</span>
-      <div className="status-item">
+      <span className="status-sep status-hide-sm">·</span>
+      <div className="status-item status-hide-sm">
         <Code2 size={12} />
         <span>TypeScript</span>
       </div>
-      <span className="status-sep">·</span>
-      <span className="status-item">UTF-8</span>
+      <span className="status-sep status-hide-sm">·</span>
+      <span className="status-item status-hide-sm">UTF-8</span>
       <span className="status-sep">·</span>
       <span className="status-item">Ln {scrollLine}, Col 1</span>
 

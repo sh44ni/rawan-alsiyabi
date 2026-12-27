@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Smartphone, Trophy, MapPin, Globe } from 'lucide-react';
 import { projects } from '@/content.config';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   Smartphone: <Smartphone size={18} />,
@@ -21,12 +22,13 @@ const PROJECT_COLORS = [
   '#FF6B35', // orange
 ];
 
-export default function Portfolio() {
+export default function Portfolio({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+  const { t } = useLanguage();
   return (
-    <section id="portfolio" aria-label="Portfolio" className="section">
-      <p className="section-file-comment">{'// portfolio.ts — shipped work'}</p>
+    <section id="portfolio" ref={sectionRef} aria-label="Portfolio" className="section">
+      <p className="section-file-comment">{t('portfolio_file')}</p>
       <h2 className="section-h2" style={{ marginBottom: 40 }}>
-        Selected <span className="glow-accent">Projects</span>
+        {t('portfolio_heading')} <span className="glow-accent">{t('portfolio_accent')}</span>
       </h2>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: 24 }}>
@@ -91,7 +93,7 @@ export default function Portfolio() {
                   <div style={{ color: accentColor, background: `${accentColor}22`, padding: '7px', borderRadius: 8 }}>
                     {ICON_MAP[project.icon]}
                   </div>
-                  {!project.badge && (
+                  {!(project.image && project.badge) && (
                     <span style={{
                       padding: '3px 8px',
                       background: 'var(--bg-secondary)',
@@ -101,7 +103,7 @@ export default function Portfolio() {
                       fontFamily: 'JetBrains Mono, monospace',
                       color: 'var(--text-muted)',
                     }}>
-                      {project.id}
+                      {project.badge ?? project.id}
                     </span>
                   )}
                 </div>

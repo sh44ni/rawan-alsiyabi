@@ -1,10 +1,10 @@
 'use client';
 import { useTheme } from '@/components/ThemeProvider';
 import { useLanguage } from '@/components/LanguageProvider';
-import { profile, type ThemeName } from '@/content.config';
+import { profile } from '@/content.config';
 import { Download } from 'lucide-react';
 
-const THEME_COLORS: Record<ThemeName, string> = {
+const THEME_COLORS: Record<string, string> = {
   amber:  '#f5a623',
   violet: '#8957e5',
   teal:   '#2dd4bf',
@@ -36,12 +36,12 @@ export default function TitleBar() {
 
         {/* Theme palette dots */}
         <div className="theme-dots" aria-label="Theme switcher">
-          {(Object.entries(THEME_COLORS) as [ThemeName, string][]).map(([name, color]) => (
+          {(Object.entries(THEME_COLORS) as [string, string][]).map(([name, color]) => (
             <button
               key={name}
               className={`theme-dot ${theme === name ? 'active' : ''}`}
               style={{ background: color }}
-              onClick={() => setTheme(name)}
+              onClick={() => setTheme(name as any)}
               aria-label={`${name} theme`}
               title={name}
             />

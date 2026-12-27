@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone } from 'lucide-react';
 import { FaLinkedin } from 'react-icons/fa';
 import { profile } from '@/content.config';
+import { useLanguage } from '@/components/LanguageProvider';
 
 const TRAFFIC_LIGHTS = [
   { color: '#FF5F57' },
@@ -10,34 +11,36 @@ const TRAFFIC_LIGHTS = [
   { color: '#28C840' },
 ];
 
-const LINKS = [
-  {
-    icon: <Mail size={20} />,
-    label: 'Email',
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-    comment: '// primary — fastest response',
-  },
-  {
-    icon: <FaLinkedin size={20} />,
-    label: 'LinkedIn',
-    value: 'rawan-al-siyabi',
-    href: profile.linkedin,
-    comment: '// open to connect',
-  },
-  {
-    icon: <Phone size={20} />,
-    label: 'Phone',
-    value: profile.phone,
-    href: `tel:${profile.phone}`,
-    comment: '// by appointment',
-  },
-];
+export default function Contact({ sectionRef }: { sectionRef?: React.RefObject<HTMLElement> }) {
+  const { t } = useLanguage();
 
-export default function Contact() {
+  const LINKS = [
+    {
+      icon: <Mail size={20} />,
+      label: t('contact_email'),
+      value: profile.email,
+      href: `mailto:${profile.email}`,
+      comment: '// primary — fastest response',
+    },
+    {
+      icon: <FaLinkedin size={20} />,
+      label: t('contact_linkedin'),
+      value: 'rawan-al-siyabi',
+      href: profile.linkedin,
+      comment: '// open to connect',
+    },
+    {
+      icon: <Phone size={20} />,
+      label: t('contact_phone'),
+      value: `${profile.phone} / ${profile.phoneAlt}`,
+      href: `tel:${profile.phone}`,
+      comment: '// by appointment',
+    },
+  ];
+
   return (
-    <section id="contact" aria-label="Contact" className="section" style={{ maxWidth: 640 }}>
-      <p className="section-file-comment">{'$ run contact.ts'}</p>
+    <section id="contact" ref={sectionRef} aria-label="Contact" className="section" style={{ maxWidth: 640 }}>
+      <p className="section-file-comment">{t('contact_file')}</p>
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -46,14 +49,14 @@ export default function Contact() {
         transition={{ duration: 0.5 }}
       >
         <h2 className="section-h2" style={{ marginBottom: 12 }}>
-          Let&apos;s <span className="glow-accent">connect</span>
+          {t('contact_heading')} <span className="glow-accent">{t('contact_accent')}</span>
         </h2>
 
         {/* Response time badge */}
         <div className="contact-response-badge" style={{ marginBottom: 32 }}>
           <span className="badge-key">avg_response</span>
           <span style={{ color: 'var(--text-muted)' }}>:</span>
-          <span className="badge-val">&quot;&lt; 24 hours&quot;</span>
+          <span className="badge-val">"&lt; 24 hours"</span>
           <span style={{ color: 'var(--text-muted)' }}>·</span>
           <span style={{ color: '#3fb950' }}>● open to opportunities</span>
         </div>
@@ -77,7 +80,7 @@ export default function Contact() {
               <span style={{ color: 'var(--syn-keyword)' }}>await </span>
               <span style={{ color: 'var(--syn-fn)' }}>connect</span>
               <span style={{ color: 'var(--text-muted)' }}>({'{ preferred: '}</span>
-              <span style={{ color: 'var(--syn-string)' }}>&apos;email&apos;</span>
+              <span style={{ color: 'var(--syn-string)' }}>'email'</span>
               <span style={{ color: 'var(--text-muted)' }}>{' })'}</span>
             </div>
 

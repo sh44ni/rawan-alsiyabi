@@ -1,6 +1,5 @@
 'use client';
-import { createContext, useContext, useEffect } from 'react';
-import { usePreference } from './usePreference';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { ThemeName, theme as themeConfig } from '@/content.config';
 
 const ThemeContext = createContext<{
@@ -9,9 +8,18 @@ const ThemeContext = createContext<{
 }>({ theme: 'amber', setTheme: () => {} });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = usePreference<ThemeName>(
-    'portfolio-theme', themeConfig.options, themeConfig.default as ThemeName
-  );
+  const [theme, setThemeState] = useState<ThemeName>(themeConfig.default as ThemeName);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('portfolio-theme') as ThemeName | null;
+    if (saved && themeConfig.options.includes(saved)) setThemeState(saved);
+  }, []);
+
+  const setTheme = (t: ThemeName) => {
+    setThemeState(t);
+    localStorage.setItem('portfolio-theme', t);
+    document.documentElement.setAttribute('data-theme', t);
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
